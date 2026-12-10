@@ -39,13 +39,13 @@ jobs:
             J26:0, J27:0, J28:1, J30:2, J31:0, J32:1500, J33:2
           };
           function setCell(cell, value) {
-            const m = cell.match(/^([A-Z]+)(\\d+)$/);
+            const m = cell.match(/^([A-Z]+)(\d+)$/);
             let col = 0;
             for (const ch of m[1]) col = col * 26 + ch.charCodeAt(0) - 64;
             hf.setCellContents({ sheet: sid, row: Number(m[2]) - 1, col: col - 1 }, [[value]]);
           }
           function getCell(cell) {
-            const m = cell.match(/^([A-Z]+)(\\d+)$/);
+            const m = cell.match(/^([A-Z]+)(\d+)$/);
             let col = 0;
             for (const ch of m[1]) col = col * 26 + ch.charCodeAt(0) - 64;
             return hf.getCellValue({ sheet: sid, row: Number(m[2]) - 1, col: col - 1 });
