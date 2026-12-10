@@ -66,6 +66,7 @@
       // Evitan que una referencia rota o vacía haga desaparecer conceptos.
       const fallbackLabels={
         17:'Plus Nocturnidad',
+        18:'Plus Nocturnidad vacaci.',
         38:'P- Pensiones Empleado',
         39:'Ded. Especies',
         40:'Amazon Prime',
@@ -129,7 +130,7 @@
       await loadFormulaEngine();
       const response=await fetch('workbook-data.json');if(!response.ok)throw new Error('No se pudo leer el modelo de cálculo incluido.');
       const sheets=await response.json();
-      engine=HyperFormula.buildFromSheets(sheets,{licenseKey:'gpl-v3',precisionRounding:10,smartRounding:false});
+      engine=HyperFormula.buildFromSheets(sheets,{licenseKey:'gpl-v3',precisionRounding:10,smartRounding:false},[{name:'TRUE',expression:'=TRUE()'},{name:'FALSE',expression:'=FALSE()'}]);
       payrollSheet=engine.getSheetId('Nóminas R');if(payrollSheet===undefined)throw new Error('No se encuentra la hoja Nóminas R en el modelo.');
       setControlsEnabled(true);
       el('engine-status').classList.add('ready');el('engine-status').innerHTML='<span class="status-dot"></span><span>Motor de cálculo activo</span>';
