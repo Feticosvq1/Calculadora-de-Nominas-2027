@@ -34,9 +34,9 @@ jobs:
 
           const defaults = {
             J3:'Más 5 años', J4:'IB', J5:'X1', J6:'ENERO', J7:'NO', J8:0.5,
-            J9:0, J10:2, J11:0, J12:1, J13:0, J14:0, J15:12, J16:30,
-            J18:'NO', J19:'NO', J20:'NO', J21:0, J22:1970.7, J24:8, J25:0,
-            J26:0, J27:0, J28:1, J30:2, J31:0, J32:1500, J33:2
+            J9:0, J10:0, J11:0, J12:1, J13:0, J14:0, J15:0, J16:0,
+            J18:'NO', J19:'NO', J20:'NO', J21:0, J22:2000, J24:0, J25:0,
+            J26:0, J27:0, J28:0, J30:0, J31:0, J32:0, J33:0
           };
           function setCell(cell, value) {
             const m = cell.match(/^([A-Z]+)(\d+)$/);
@@ -83,7 +83,7 @@ jobs:
           }
 
           // Golden result taken from the original LIMPIA workbook's cached calculation.
-          testScenario('Default workbook reference', {}, {
+          testScenario('Default workbook reference', { J10:2, J15:12, J16:30, J22:1970.7, J24:8, J28:1, J30:2, J32:1500, J33:2 }, {
             gross: 1969.1539676666666,
             deductions: 423.9410840183333,
             net: 1545.2128836483334
