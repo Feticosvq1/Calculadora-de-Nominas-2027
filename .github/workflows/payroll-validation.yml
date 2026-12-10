@@ -1,0 +1,42 @@
+name: Validate payroll calculator
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workbook-data.json'
+      - '.github/workflows/payroll-validation.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save hyperformula@3.4.0
+      - name: Evaluate workbook with HyperFormula
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const { HyperFormula } = require('hyperformula');
+          const sheets = JSON.parse(fs.readFileSync('workbook-data.json', 'utf8'));
+          const hf = HyperFormula.buildFromSheets(sheets, { licenseKey: 'gpl-v3', precisionRounding: 10, smartRounding: false });
+          const sid = hf.getSheetId('Nóminas R');
+          if (sid === undefined) throw new Error('Missing Nóminas R sheet');
+          const defaults = {J3:'Más 5 años',J4:'IB',J5:'X1',J6:'ENERO',J7:'NO',J8:0.5,J9:0,J10:2,J11:0,J12:1,J13:0,J14:0,J15:12,J16:30,J18:'NO',J19:'NO',J20:'NO',J21:0,J22:1970.7,J24:8,J25:0,J26:0,J27:0,J28:1,J30:2,J31:0,J32:1500,J33:2};
+          for (const [cell, value] of Object.entries(defaults)) {
+            const m = cell.match(/^([A-Z]+)(\d+)$/); let col=0;
+            for (const ch of m[1]) col=col*26+ch.charCodeAt(0)-64;
+            hf.setCellContents({sheet:sid,row:Number(m[2])-1,col:col-1}, [[value]]);
+          }
+          const errors = [];
+          for (let r=0;r<51;r++) for (let c=0;c<6;c++) {
+            const v=hf.getCellValue({sheet:sid,row:r,col:c});
+            if (v && typeof v==='object' && 'type' in v) errors.push({cell:String.fromCharCode(65+c)+(r+1),error:v});
+          }
+          const get = cell => { const m=cell.match(/^([A-Z]+)(\d+)$/); let col=0; for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64; return hf.getCellValue({sheet:sid,row:+m[2]-1,col:col-1}); };
+          const totals = {gross:get('F35'),deductions:get('F49'),net:get('F51')};
+          console.log(JSON.stringify({totals,errorCount:errors.length,errors:errors.slice(0,100)},null,2));
+          if (errors.length || !Object.values(totals).every(v=>typeof v==='number' && Number.isFinite(v))) process.exit(1);
+          NODE
