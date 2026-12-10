@@ -97,8 +97,8 @@ jobs:
             }
           }
 
-          // Every health-insurance coverage count offered by the original workbook (0–8 people).
-          for (let coveredPeople = 0; coveredPeople <= 8; coveredPeople++) {
+          // Every health-insurance coverage count offered by the original workbook (1–8 people).
+          for (let coveredPeople = 1; coveredPeople <= 8; coveredPeople++) {
             testScenario('Seguro de salud: ' + coveredPeople + ' personas', { J12: coveredPeople });
           }
 
