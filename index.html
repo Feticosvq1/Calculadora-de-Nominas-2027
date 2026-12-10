@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#007a35">
+  <meta name="description" content="Generador de nóminas 2027 de FETICO Sindicato Moderno.">
+  <title>Generador de Nóminas 2027 | FETICO</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="brand-logo" src="assets/logo-fetico-alargado.webp" alt="FETICO Sindicato Moderno">
+      <div class="header-divider"></div>
+      <div class="header-copy">
+        <span class="eyebrow">Herramienta sindical · 2027</span>
+        <h1>Generador de nóminas</h1>
+        <p>Calcula y consulta una estimación de tu nómina mensual.</p>
+      </div>
+      <div class="header-mark"><img src="assets/logo-fetico-cuadrado.webp" alt="FETICO Sindicato Moderno"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-row">
+      <div>
+        <div class="crumb">FETICO <span>/</span> CALCULADORAS <span>/</span> NÓMINAS 2027</div>
+        <h2>Calcula tu nómina</h2>
+        <p>Introduce tus datos y consulta el desglose de devengos, deducciones y líquido a percibir.</p>
+      </div>
+      <div class="engine-status" id="engine-status"><span class="status-dot"></span><span>Preparando calculadora…</span></div>
+    </section>
+
+    <section class="summary-grid" aria-live="polite">
+      <article class="summary-card summary-main">
+        <div class="summary-label">Líquido estimado a percibir</div>
+        <div class="summary-amount" id="net-total">—</div>
+        <div class="summary-note">Resultado de la hoja Nóminas R · celda F51</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Total devengado</div>
+        <div class="summary-amount small-amount" id="gross-total">—</div>
+        <div class="summary-note">Suma de conceptos salariales</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Total deducciones</div>
+        <div class="summary-amount small-amount" id="deductions-total">—</div>
+        <div class="summary-note">Cotizaciones, IRPF y otros conceptos</div>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel inputs-panel">
+        <div class="panel-heading">
+          <div class="heading-icon">01</div>
+          <div><h3>Datos de la nómina</h3><p>Modifica los campos para actualizar el cálculo.</p></div>
+        </div>
+        <div class="input-section">
+          <div class="section-title"><span class="section-line"></span>Datos laborales</div>
+          <div class="form-grid" id="work-fields"></div>
+        </div>
+        <div class="input-section">
+          <div class="section-title"><span class="section-line pink"></span>Datos del mes</div>
+          <div class="form-grid" id="month-fields"></div>
+        </div>
+        <div class="input-section">
+          <div class="section-title"><span class="section-line yellow"></span>Bajas y situaciones especiales</div>
+          <div class="form-grid" id="leave-fields"></div>
+        </div>
+        <div class="input-section">
+          <div class="section-title"><span class="section-line"></span>Otros datos de cálculo</div>
+          <div class="form-grid" id="other-fields"></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-light" id="reset-btn" type="button">↺ Restaurar valores</button>
+          <button class="btn btn-primary" id="print-btn" type="button">Imprimir / Guardar PDF <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-heading results-heading">
+          <div class="heading-icon pink-icon">02</div>
+          <div><h3>Desglose de nómina</h3><p>Conceptos calculados automáticamente.</p></div>
+        </div>
+        <div class="result-tabs" role="tablist" aria-label="Tipo de conceptos">
+          <button class="tab active" data-tab="earnings" type="button">Devengos <span id="earnings-count">—</span></button>
+          <button class="tab" data-tab="deductions" type="button">Deducciones <span id="deductions-count">—</span></button>
+        </div>
+        <div class="table-wrap">
+          <table class="payroll-table">
+            <thead><tr><th>Concepto</th><th class="numeric">Valor unitario</th><th class="numeric">Cantidad</th><th class="numeric">Importe</th></tr></thead>
+            <tbody id="payroll-rows"><tr><td colspan="4" class="loading-cell">Cargando cálculos…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-total"><span id="table-total-label">Total devengos</span><strong id="table-total-value">—</strong></div>
+        <div class="net-banner">
+          <div><span>Líquido a percibir</span><small>Devengos menos deducciones</small></div>
+          <strong id="net-total-bottom">—</strong>
+        </div>
+        <div class="calculation-note" id="calculation-note">Los resultados se actualizan al modificar cualquier dato.</div>
+      </section>
+    </div>
+
+    <section class="notice" id="notice" hidden>
+      <div class="notice-icon">!</div><div><strong>Revisión del cálculo</strong><p id="notice-text"></p></div>
+    </section>
+    <section class="method-note">
+      <img src="assets/logo-fetico-cuadrado.webp" alt="" loading="lazy">
+      <div><strong>FETICO · Sindicato Moderno</strong><p>Herramienta orientativa basada en el libro de cálculo facilitado. Comprueba los datos introducidos y contrasta el resultado con tu nómina real.</p></div>
+    </section>
+  </main>
+
+  <footer><span>FETICO · Sindicato Moderno</span><span>Generador de nóminas 2027</span></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
