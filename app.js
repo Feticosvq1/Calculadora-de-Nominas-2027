@@ -14,7 +14,7 @@
     {cell:'J9',label:'Festivos trabajados (mes anterior)',group:'month',type:'number',min:0,step:1},
     {cell:'J10',label:'Domingos rotativos',group:'month',type:'number',min:0,step:1},
     {cell:'J11',label:'Domingos no rotativos',group:'month',type:'number',min:0,step:1},
-    {cell:'J12',label:'Personas incluidas en el seguro de salud',group:'month',type:'select',options:Array.from({length:9},(_,i)=>({value:i,label:i===0?'0 personas (sin seguro)':`${i} ${i===1?'persona':'personas'}`}))},
+    {cell:'J12',label:'Personas incluidas en el seguro de salud',group:'month',type:'select',options:Array.from({length:8},(_,i)=>({value:i+1,label:`${i+1} ${i===0?'persona':'personas'}`}))},
     {cell:'J13',label:'Plan de pensiones',group:'month',type:'number',min:0,step:0.01},
     {cell:'J14',label:'Horas extra',group:'month',type:'number',min:0,step:0.25},
     {cell:'J15',label:'IRPF',group:'month',type:'percent-number',min:0,max:100,step:0.1,suffix:'%'},
