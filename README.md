@@ -17,16 +17,13 @@ Aplicación web estática que reproduce la hoja **«Nóminas R»** del libro fac
 - Los cálculos se realizan en el navegador; los datos introducidos no se envían a ningún servidor.
 - El motor de fórmulas HyperFormula 3.4.0 se carga desde jsDelivr y dispone de una segunda vía de carga desde unpkg.
 - Es necesaria conexión a Internet para cargar ese motor la primera vez.
-- El modelo conserva las fórmulas de `Nóminas R`, `Bases`, `Bases MV` y `Minutos`. Las hojas de calendario `2027 R` y `2027 MVR` se incorporan como datos precalculados, ya que sus resultados son estáticos para esta herramienta. Esta optimización se contrastó contra el libro completo en 16 escenarios, con coincidencia exacta en devengos, deducciones y líquido.
+- El modelo conserva las fórmulas de `Nóminas R`, `Bases`, `Bases MV` y `Minutos`. Las hojas de calendario `2027 R` y `2027 MVR` se incorporan como datos precalculados, ya que sus resultados son estáticos para esta herramienta.
+- La validación comparativa documentada recoge 17 escenarios del libro original. Además, GitHub Actions ejecuta 137 escenarios de regresión: las 120 combinaciones de turnos X1–X10 y meses, las cinco opciones de antigüedad y 11 situaciones especiales, usando la misma configuración de HyperFormula que la web. Comprueba que no haya errores de fórmula en `Nóminas R!A1:F51` y que los tres totales sean numéricos. El escenario inicial también se contrasta con los importes de referencia del Excel original.
 - Se han habilitado los turnos X1 a X10, que son los que tienen cobertura completa en las tablas auxiliares utilizadas por Nóminas R.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio nuevo en GitHub.
-2. Sube **todo el contenido de esta carpeta** a la raíz del repositorio, manteniendo la carpeta `assets`.
-3. Entra en **Settings → Pages**.
-4. Selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-5. Guarda los cambios y espera a que GitHub Pages publique la dirección.
+El repositorio está preparado para publicarse desde la rama `main` y la carpeta raíz (`/ (root)`) mediante **Settings → Pages → Deploy from a branch**.
 
 No cambies los nombres de `workbook-data.json`, `app.js`, `styles.css` ni la carpeta `assets`, porque están enlazados desde la página.
 
