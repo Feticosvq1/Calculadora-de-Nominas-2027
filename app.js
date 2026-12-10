@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const defaults = {
-    J3:'Más 5 años',J4:'IB',J5:'X1',J6:'ENERO',J7:'NO',J8:0.5,J9:0,J10:2,J11:0,J12:1,J13:0,J14:0,J15:12,J16:30,
-    J18:'NO',J19:'NO',J20:'NO',J21:0,J22:1970.7,J24:8,J25:0,J26:0,J27:0,J28:1,J30:2,J31:0,J32:1500,J33:2
+    J3:'Más 5 años',J4:'IB',J5:'X1',J6:'ENERO',J7:'NO',J8:0.5,J9:0,J10:0,J11:0,J12:1,J13:0,J14:0,J15:0,J16:0,
+    J18:'NO',J19:'NO',J20:'NO',J21:0,J22:2000,J24:0,J25:0,J26:0,J27:0,J28:0,J30:0,J31:0,J32:0,J33:0
   };
   const fields = [
     {cell:'J3',label:'Tiempo en la empresa',group:'work',type:'select',options:['Menos 1 año','Menos 2 años','Más 2 años','Más 3 años','Más 5 años']},
@@ -18,7 +18,7 @@
     {cell:'J13',label:'Plan de pensiones',group:'month',type:'number',min:0,step:0.01},
     {cell:'J14',label:'Horas extra',group:'month',type:'number',min:0,step:0.25},
     {cell:'J15',label:'IRPF',group:'month',type:'percent-number',min:0,max:100,step:0.1,suffix:'%'},
-    {cell:'J16',label:'Edad',group:'month',type:'number',min:16,max:100,step:1},
+    {cell:'J16',label:'Edad',group:'month',type:'number',min:0,max:100,step:1},
     {cell:'J18',label:'¿Primera o segunda baja?',group:'leave',type:'select',options:['NO','SI']},
     {cell:'J19',label:'Maternidad / paternidad',group:'leave',type:'select',options:['NO','SI']},
     {cell:'J20',label:'Accidente laboral',group:'leave',type:'select',options:['NO','SI']},
