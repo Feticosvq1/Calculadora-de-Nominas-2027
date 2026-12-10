@@ -97,6 +97,11 @@ jobs:
             }
           }
 
+          // Every health-insurance coverage count offered by the original workbook (0–8 people).
+          for (let coveredPeople = 0; coveredPeople <= 8; coveredPeople++) {
+            testScenario('Seguro de salud: ' + coveredPeople + ' personas', { J12: coveredPeople });
+          }
+
           // All seniority choices.
           for (const seniority of ['Menos 1 año','Menos 2 años','Más 2 años','Más 3 años','Más 5 años']) {
             testScenario('Antigüedad ' + seniority, { J3: seniority });
