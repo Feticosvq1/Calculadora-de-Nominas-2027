@@ -61,10 +61,12 @@
     for(let r=start;r<=end;r++){
       const label=getValue(`C${r}`);const amount=getValue(`F${r}`);const quantity=getValue(`E${r}`);const unit=getValue(`D${r}`);
       if(label===null||label===undefined||label===''||String(label).toUpperCase().includes('SUB TOTAL'))continue;
-      if(cellError(amount)||cellError(label)){calculationFailed=true;continue;}
-      if(!safe(amount)&&typeof amount!=='string')continue;
-      
-      rows.push({label:String(label),quantity,unit,amount});
+      if(cellError(amount)||cellError(label))calculationFailed=true;
+      // No ocultar conceptos del libro por tener un importe vacío o una fórmula
+      // con error: deben seguir visibles para poder localizar la incidencia.
+      const fallbackLabels={17:'Plus Nocturnidad',48:'OTROS'};
+      const shownLabel=cellError(label)?(fallbackLabels[r]||'Concepto pendiente de revisar'):String(label);
+      rows.push({label:shownLabel,quantity,unit,amount});
     }
     const tbody=el('payroll-rows');tbody.innerHTML='';
     if(!rows.length){tbody.innerHTML='<tr><td colspan="4" class="loading-cell">No hay conceptos en este apartado.</td></tr>';return;}
