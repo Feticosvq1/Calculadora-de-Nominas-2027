@@ -119,8 +119,8 @@ jobs:
             ['Maternidad/paternidad 30 días', { J5:'X3', J6:'NOVIEMBRE', J19:'SI', J21:30 }],
             ['Festivos y pluses', { J5:'X7', J6:'DICIEMBRE', J9:1, J10:3, J11:1, J26:4, J30:8, J31:2, J32:1250 }],
             ['Deducciones y horas extra', { J5:'X9', J6:'MAYO', J12:1, J13:1, J14:2, J15:15, J16:45, J25:4 }],
-  ['Plan de pensiones NO', { J13:0 }],
-  ['Plan de pensiones SÍ', { J13:1 }],
+            ['Plan de pensiones NO', { J13:0 }],
+            ['Plan de pensiones SÍ', { J13:1 }],
             ['Reducción 80% y baja', { J5:'X10', J6:'AGOSTO', J7:'SI', J8:0.8, J18:'SI', J21:7, J27:3 }],
             ['Departamento OB', { J5:'X1', J6:'FEBRERO', J4:'OB', J3:'Menos 1 año', J7:'NO', J8:1 }]
           ];
