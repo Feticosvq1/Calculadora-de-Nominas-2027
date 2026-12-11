@@ -15,7 +15,7 @@
     {cell:'J10',label:'Domingos rotativos',group:'month',type:'number',min:0,step:1},
     {cell:'J11',label:'Domingos no rotativos',group:'month',type:'number',min:0,step:1},
     {cell:'J12',label:'Personas incluidas en el seguro de salud',group:'month',type:'select',options:Array.from({length:8},(_,i)=>({value:i+1,label:`${i+1} ${i===0?'persona':'personas'}`}))},
-    {cell:'J13',label:'Plan de pensiones',group:'month',type:'number',min:0,step:0.01},
+    {cell:'J13',label:'Plan de pensiones',group:'month',type:'select',options:[{value:0,label:'NO'},{value:1,label:'SÍ'}]},
     {cell:'J14',label:'Horas extra',group:'month',type:'number',min:0,step:0.25},
     {cell:'J15',label:'IRPF',group:'month',type:'percent-number',min:0,max:100,step:0.1,suffix:'%'},
     {cell:'J16',label:'Edad',group:'month',type:'number',min:0,max:100,step:1},
@@ -51,7 +51,7 @@
       f.options.forEach(o=>{const op=document.createElement('option');if(typeof o==='object'){op.value=String(o.value);op.textContent=o.label}else{op.value=o;op.textContent=o}input.appendChild(op)});
     }else{input.type='number';input.min=f.min??0;if(f.max!==undefined)input.max=f.max;input.step=f.step??'any'}
     const val=defaults[f.cell];input.value=f.type==='percent'?String(Math.round(val*100)):String(val);
-    input.addEventListener('input',()=>{if(!engine)return;let raw=input.value;let v=raw;if(f.type==='percent')v=raw===''?0:Number(raw)/100;else if(f.type==='number'||f.type==='percent-number')v=raw===''?0:Number(raw);else if(f.type==='select'&&['J12'].includes(f.cell))v=Number(raw);if(typeof v==='number'&&!Number.isFinite(v))return;engine.setCellContents({sheet:payrollSheet,row:Number(f.cell.slice(1))-1,col:9},[[v]]);refresh();});
+    input.addEventListener('input',()=>{if(!engine)return;let raw=input.value;let v=raw;if(f.type==='percent')v=raw===''?0:Number(raw)/100;else if(f.type==='number'||f.type==='percent-number')v=raw===''?0:Number(raw);else if(f.type==='select'&&['J12','J13'].includes(f.cell))v=Number(raw);if(typeof v==='number'&&!Number.isFinite(v))return;engine.setCellContents({sheet:payrollSheet,row:Number(f.cell.slice(1))-1,col:9},[[v]]);refresh();});
     input.addEventListener('change',()=>{if(input.type!=='number'||f.type==='select')return;let n=Number(input.value);if(!Number.isFinite(n))n=0;if(f.min!==undefined)n=Math.max(f.min,n);if(f.max!==undefined)n=Math.min(f.max,n);input.value=String(n);if(engine){let v=f.type==='percent'?n/100:n;engine.setCellContents({sheet:payrollSheet,row:Number(f.cell.slice(1))-1,col:9},[[v]]);refresh();}});
     wrap.append(label,input);return wrap;
   }
